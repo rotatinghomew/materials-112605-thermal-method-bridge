@@ -1,0 +1,269 @@
+{
+  "methods": [
+    {
+      "id": "M0",
+      "lab": "LAB-E",
+      "name": "原探头",
+      "unit": "W/(m·K)"
+    },
+    {
+      "id": "M1",
+      "lab": "LAB-W",
+      "name": "新探头",
+      "unit": "mW/(m·K)"
+    }
+  ],
+  "samples": [
+    {
+      "id": "SP-11",
+      "grade": "TK-9",
+      "batch": "LOT-7"
+    },
+    {
+      "id": "SP-12",
+      "grade": "TK-9",
+      "batch": "LOT-7"
+    },
+    {
+      "id": "SP-13",
+      "grade": "TK-9",
+      "batch": "LOT-8"
+    },
+    {
+      "id": "SP-14",
+      "grade": "TK-9",
+      "batch": "LOT-8"
+    }
+  ],
+  "reports": [
+    {
+      "id": "R11-O",
+      "sample": "SP-11",
+      "method": "M0",
+      "pressure": 130,
+      "value": 3.2,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:00:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R11-N",
+      "sample": "SP-11",
+      "method": "M1",
+      "pressure": 130,
+      "value": 3230,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:40:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R12-O",
+      "sample": "SP-12",
+      "method": "M0",
+      "pressure": 140,
+      "value": 3.1,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:05:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R12-N",
+      "sample": "SP-12",
+      "method": "M1",
+      "pressure": 140,
+      "value": 3120,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:48:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R12-C",
+      "sample": "SP-12",
+      "method": "M1",
+      "pressure": 140,
+      "value": 3270,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:48:00+08:00",
+      "supersedes": "R12-N"
+    },
+    {
+      "id": "R13-O",
+      "sample": "SP-13",
+      "method": "M0",
+      "pressure": 155,
+      "value": 3.0,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:05:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R13-N",
+      "sample": "SP-13",
+      "method": "M1",
+      "pressure": 155,
+      "value": 3010,
+      "metric": "导热系数",
+      "measured": "2027-01-18T10:35:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R14-O",
+      "sample": "SP-14",
+      "method": "M0",
+      "pressure": 120,
+      "value": 3.25,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:15:00+08:00",
+      "supersedes": null
+    },
+    {
+      "id": "R14-N",
+      "sample": "SP-14",
+      "method": "M1",
+      "pressure": 120,
+      "value": 3290,
+      "metric": "导热系数",
+      "measured": "2027-01-18T08:55:00+08:00",
+      "supersedes": null
+    }
+  ],
+  "customers": [
+    {
+      "id": "OEM-A",
+      "plants": [
+        "L1",
+        "L2"
+      ],
+      "low": 125,
+      "high": 145,
+      "min_pairs": 2,
+      "limit": 0.06,
+      "max_gap_min": 60,
+      "partial": false,
+      "original": true
+    },
+    {
+      "id": "OEM-B",
+      "plants": [
+        "L2",
+        "L3"
+      ],
+      "low": 115,
+      "high": 160,
+      "min_pairs": 2,
+      "limit": 0.1,
+      "max_gap_min": 90,
+      "partial": true,
+      "original": false
+    }
+  ],
+  "requests": [
+    {
+      "id": "WO-10",
+      "customer": "OEM-A",
+      "lines": [
+        [
+          "B-1",
+          "L1",
+          138
+        ],
+        [
+          "B-2",
+          "L2",
+          136
+        ]
+      ]
+    },
+    {
+      "id": "WO-11",
+      "customer": "OEM-B",
+      "lines": [
+        [
+          "B-3",
+          "L2",
+          120
+        ],
+        [
+          "B-4",
+          "L3",
+          150
+        ]
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "id": "A-V1",
+      "customer": "OEM-A",
+      "reports": [
+        "R11-O",
+        "R11-N",
+        "R12-O",
+        "R12-N"
+      ],
+      "plant": [
+        "L1",
+        "L2"
+      ],
+      "low": 125,
+      "high": 145,
+      "actual": "2027-01-18T09:30:00+08:00",
+      "expires": "2027-01-18T15:00:00+08:00"
+    },
+    {
+      "id": "B-V1",
+      "customer": "OEM-B",
+      "reports": [
+        "R11-O",
+        "R11-N",
+        "R14-O",
+        "R14-N"
+      ],
+      "plant": [
+        "L2",
+        "L3"
+      ],
+      "low": 115,
+      "high": 160,
+      "actual": "2027-01-18T10:00:00+08:00",
+      "expires": "2027-01-18T18:00:00+08:00"
+    }
+  ],
+  "changes": [
+    {
+      "id": "C-1",
+      "kind": "correct_report",
+      "reference": "R12-C",
+      "effective": "2027-01-18T11:00:00+08:00"
+    },
+    {
+      "id": "C-2",
+      "kind": "withdraw_signature",
+      "reference": "B-V1",
+      "effective": "2027-01-18T11:20:00+08:00"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "LH-01",
+      "batch": "B-1",
+      "phase": "started",
+      "happened": "2027-01-18T10:59:00+08:00",
+      "arrived": "2027-01-18T11:19:00+08:00"
+    },
+    {
+      "id": "LH-02",
+      "batch": "B-2",
+      "phase": "no_start",
+      "happened": "2027-01-18T11:00:00+08:00",
+      "arrived": "2027-01-18T11:16:00+08:00"
+    },
+    {
+      "id": "LH-03",
+      "batch": "B-3",
+      "phase": "started",
+      "happened": "2027-01-18T11:21:00+08:00",
+      "arrived": "2027-01-18T11:40:00+08:00"
+    }
+  ]
+}
