@@ -2,6 +2,8 @@
 
 确认换探头时报告中的实物和时间可以追到原样，同一客户的工单分装配批交换数据。
 
-《产线放行回执》说明在 [交换约定](docs/exchange.md)。`fixtures/exchange.json` 是本机联调使用的合成记录。项目当前可读取这些交换文件，回放对接方回执，并验证资料之间的引用。
+《产线放行回执》说明在 [交换约定](docs/exchange.md)，服务判定口径与 HTTP 接口在 [服务说明](docs/service.md)。`fixtures/exchange.json` 是本机联调使用的合成记录。项目当前可读取这些交换文件，回放对接方回执，并验证资料之间的引用。
 
-运行环境为 Python 3.11.2，只依赖标准库。执行 `python3 -m unittest discover -s tests -v` 检查交换资料。执行 `python3 partner.py` 后，可通过回环地址的 8087 端口查询回执，`GET /health` 返回服务状态。如需模拟查询暂时失败，启动时传入 `--unavailable`。
+运行环境为 Python 3.11.2，只依赖标准库。执行 `python3 -m unittest discover -s tests -v` 检查交换资料与领域规则（共 43 个用例）。执行 `python3 partner.py` 后，可通过回环地址的 8087 端口查询回执，`GET /health` 返回服务状态。如需模拟查询暂时失败，启动时传入 `--unavailable`。
+
+执行 `python3 service.py` 后，互认放行服务监听回环地址 8088 端口：实验室上报原始结果、复测结果与签发版，质量组完成配对判定、认可申请、更正确认与停用对账，客户对接系统按本客户工单编号查询许可与放行状态。服务默认载入交换资料中的静态资料与许可，更正、撤回与回执按业务时间线通过接口显式登记。

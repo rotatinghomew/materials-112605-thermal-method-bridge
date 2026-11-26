@@ -6,7 +6,7 @@
 
 ## `methods`
 
-实验室方法和可签发机构。字段为 `id`, `lab`, `name`, `unit`。
+实验室方法和可签发机构。字段为 `id`, `lab`, `name`, `role`, `unit`。`role` 取 `original`（原探头方法）或 `new`（新探头方法），服务据此判定整单同法与原方法回退。
 
 ## `samples`
 
@@ -30,7 +30,7 @@
 
 ## `changes`
 
-质量组的收件。报告更正或客户撤回；两类凭据各保留源身份。字段为 `id`, `kind`, `reference`, `effective`。
+质量组的收件。报告更正、报告撤销或客户撤回；各类型凭据保留源身份。字段为 `id`, `kind`, `reference`, `effective`。`kind` 取 `correct_report`、`withdraw_report`、`withdraw_signature`。
 
 ## `receipts`
 

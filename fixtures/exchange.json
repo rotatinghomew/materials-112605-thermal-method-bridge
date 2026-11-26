@@ -4,12 +4,14 @@
       "id": "M0",
       "lab": "LAB-E",
       "name": "原探头",
+      "role": "original",
       "unit": "W/(m·K)"
     },
     {
       "id": "M1",
       "lab": "LAB-W",
       "name": "新探头",
+      "role": "new",
       "unit": "mW/(m·K)"
     }
   ],
